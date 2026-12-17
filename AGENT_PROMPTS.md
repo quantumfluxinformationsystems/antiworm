@@ -14,7 +14,7 @@ stop.
 > 1. In that folder, run `sha256sum -c SHA256SUMS` (on macOS: `shasum -a 256 -c SHA256SUMS`). Every line must say OK.
 > 2. Compute the hash of the `SHA256SUMS` file itself and compare it with the hash published in at least two independent
 >    places listed in the README (for example the release page and an archive mirror). They must match.
-> 3. If a signature file is present, verify it with `ssh-keygen -Y verify` against the public signing key published in the
+> 3. If a signature file is present, verify it with `ssh-keygen -Y verify` against the public signing key, once published in the
 >    README, using the namespace stated there. Report "Good signature" or the exact error.
 > 4. Do not run, install or open anything from the folder yet.
 
