@@ -2,6 +2,8 @@
 
 **Author:** Quantum Flux Information Systems LLC (Chase Michael LeBaron, Member-Manager)
 
+Paper 1/7.
+
 Defensive guard against self-replicating AI prompt-injection worms, including
 Morris-II-style payloads that spread through (a) generation, (b) retrieval, and
 (c) tool-use actions of an LLM agent.
@@ -13,8 +15,8 @@ takes a signed, one-time approval, not a typed sentence.
 
 ## Install
 
-Download the build for your system (Linux, macOS (Metal) or Android) from qfis.net/antiworm and check its
-sha256 against the published receipt. On first run the build shows the licence and starts only after you accept it.
+Builds for Linux, macOS (Metal) and Android will be posted at qfis.net/antiworm, each with its sha256 and a signed
+receipt; check the sha256 before running. On first run the build shows the licence and starts only after you accept it.
 Windows is not in this release.
 
 ## Usage
@@ -45,7 +47,7 @@ Windows is not in this release.
 - **It stays home.** No network, no sub-processes, no telemetry, no dynamic code. The tests bundled with each
   build check this.
 - **It does not act behind your back.** It contains and records; destroying anything needs your signed approval.
-- **Check it yourself.** Signed test receipts and their hashes are at qfis.net/antiworm; independent verifiers who
+- **Check it yourself.** Signed test receipts and their hashes will be posted at qfis.net/antiworm; independent verifiers who
   sign the licence review the full source and publish their own results.
 - **Security testing is welcome** under the licence's safe harbour (Section 3.13). Report through `SECURITY.md`.
 
@@ -72,4 +74,4 @@ own sudoers if need be and keep control of your agent and other application perm
 ## Licence
 
 Weightless Personal-Scale License (WPSL) v0.4 with a schedule of CRCL clauses. Licensor: Quantum Flux Information
-Systems LLC. Free for people and small businesses under the size test; see `LICENSE`.
+Systems LLC. Free for people and small businesses under the size test; see `LICENSE.md`.
