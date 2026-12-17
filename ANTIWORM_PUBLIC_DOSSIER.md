@@ -1,4 +1,4 @@
-# antiworm: public evidence dossier (DRAFT, not for release until the two receipts below exist)
+# antiworm: public evidence dossier (in progress: the two receipts below are pending)
 
 **Author:** Quantum Flux Information Systems LLC (Chase Michael LeBaron, Member-Manager)
 
@@ -14,8 +14,8 @@ Dated facts only. Each row names the record it comes from; every receipt is publ
 | 2026-11-27 to 11-28 | Posture monitoring added, with its tests. | file dates |
 | 2026-12-15 | Five attacks sealed: bait split into pieces three ways (separators, distance, hosts), bulk sending past a per-destination budget, and replay of a captured message. The tests that recorded each attack now assert that it fails. | test files and their dates |
 | 2026-12-15 | Permission watch and contract watch added (12 tests). | test_watchers.py |
-| 2026-12-15 | Full test run: [COUNT] passed, [SKIPPED] skipped. | receipt [PENDING: test receipt] |
-| 2026-12-15 | Leak check of every file that ships: [RESULT]. | receipt [PENDING: rerun after the posture.py and README changes] |
+| 2026-12-15 | Full test run. | receipt pending; it will be added here with its count and sha256 |
+| 2026-12-15 | Leak check of every file that ships. | receipt pending; it will be added here with its result and sha256 |
 
 ## How to check this yourself
 - The receipts: compare each published sha256 with the file.
