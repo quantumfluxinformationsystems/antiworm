@@ -1,10 +1,10 @@
 # Containing Self-Replicating Prompt Injection on Small and Standalone Systems: Why a Local, Verifiable Guard Is Needed
 
-**Author:** Quantum Flux Information Systems LLC (Chase Michael LeBaron, Member-Manager)  **Status:** release 1, 2026-12-15  **Suggested arXiv categories:** cs.CR (primary), cs.AI
+**Author:** Quantum Flux Information Systems LLC (Chase Michael LeBaron, Member-Manager)  **Series:** 1/7  **Status:** release 1, 2026-12-15
 
 > This paper states the problem, the purpose of the software and the claims it makes, and gives measured
 > evidence plus a runnable reproduction, so a skeptical reader does not have to trust the authors. It
-> deliberately does not describe the internal design. The compiled builds and their tests are public; the full
+> deliberately does not describe the internal design. Compiled builds are released with their tests; the full
 > source goes to independent verifiers who sign the licence. The tests are the argument.
 
 ## Abstract
@@ -15,9 +15,9 @@ labels) and act on it. A prompt-injection payload that makes an agent copy itsel
 stored context or its tool calls can spread from one agent to the next without any user action, as research
 has demonstrated. Existing mitigations mostly live in the cloud, depend on the model vendor, or require
 continuous connectivity, which small and offline systems lack. We argue for a *local, offline, verifiable*
-guard, state nine testable claims it should satisfy, and report the evidence: [COUNT] automated tests that run
-offline, including adversarial suites; a measured false-positive rate of 0.4% on
-ordinary technical prose (1 of 228 passages); and zero misses on 2,400 randomly generated secrets, including the
+guard, state nine testable claims it should satisfy, and report the evidence: automated tests that run
+offline (mapped claim by claim in Section 5), including adversarial suites; a measured false-positive rate of 0.4% on
+ordinary technical prose (1 of 228 passages); and zero misses on 2,400 generated secrets, including the
 600 that a one-line pattern filter misses entirely. We also report the errors the tests found in our own work and the
 limits we know of.
 
@@ -88,18 +88,18 @@ designed and red-teamed for this purpose.
 ## 6. Evaluation
 
 **Setup.** Python 3.12.3, one library dependency (PyNaCl), a desktop-class machine (8 cores). The whole suite
-([COUNT] tests) runs offline. Every number below is produced by the test suite; none
+runs offline. Every number below is produced by the test suite; none
 needs a private data set.
 
-**6.1 Detection of secrets versus a simple baseline.** We generated random secrets and ran them through the
+**6.1 Detection of secrets versus a simple baseline.** We generated secrets in common key formats and ran them through the
 guard and through a one-line pattern filter (any run of 40 or more base64 characters).
 
 | Secret format | Samples | Guard missed | Pattern-only baseline missed |
 |---|---|---|---|
-| random hex key, 32 chars | 400 | 0 | 400 |
-| random hex key, 40 / 48 / 64 chars | 400 each | 0 | 0 |
-| random base64, 24 bytes | 200 | 0 | 200 |
-| random base64, 32 / 48 / 64 bytes | 200 each | 0 | 0 |
+| hex key, 32 chars | 400 | 0 | 400 |
+| hex key, 40 / 48 / 64 chars | 400 each | 0 | 0 |
+| base64 key, 24 bytes | 200 | 0 | 200 |
+| base64 key, 32 / 48 / 64 bytes | 200 each | 0 | 0 |
 
 The baseline misses every key shorter than its fixed length; common 128-bit hex keys and 24-byte base64
 keys fall below it. The guard also catches known token shapes, planted bait in several encodings, and
@@ -135,7 +135,7 @@ fail. We list these because a guard should be judged partly by how it handles be
 
 Verification runs through sources independent of the author:
 
-- Signed test receipts and their hashes are published at qfis.net/antiworm.
+- Signed test receipts and their hashes will be published at qfis.net/antiworm.
 - As each compiled build is released, its tests can be run by anyone.
 - Independent verifiers who sign the licence receive the full source and publish their own results.
 
@@ -147,7 +147,8 @@ Verification runs through sources independent of the author:
 | Nothing private ships | anyone, for the published files | a leak check of every published file, with its receipt | the public dossier |
 | When each part was built and tested | anyone | a dated timeline | the public dossier |
 
-The public dossier at qfis.net/antiworm holds the dated timeline and every receipt with its sha256.
+The public dossier (ANTIWORM_PUBLIC_DOSSIER.md, and qfis.net/antiworm once posted) holds the dated timeline and every
+receipt with its sha256.
 
 ## 8. Threats to validity
 
@@ -181,7 +182,7 @@ We read this paper as a large platform company would, and answer each objection 
 evidence a reader can check.
 
 - *"The authors wrote their own tests; the tests prove nothing."* The tests are the starting point, not the proof:
-  signed receipts are published, every compiled build carries its tests, and independent verifiers who sign the
+  signed receipts are being published, every compiled build carries its tests, and independent verifiers who sign the
   licence review the full source and publish their own results (Section 7). The limits of self-testing are stated in
   Section 8.
 - *"A guard whose design is not published cannot be trusted."* Its security does not rest on the secrecy of its design
@@ -205,9 +206,8 @@ Small and standalone systems are acquiring agents faster than they are acquiring
 to run where the agent runs, cannot depend on a vendor, and must be checkable by the people who rely on it.
 We made each claim falsifiable, measured it where we could, and listed where we could not.
 
-## References  *(provenance: identifiers for [1]-[5] confirmed 2026-12-15 by three independent passes against arXiv,
-ACM DL and OWASP; [6] confirmed by three further passes against two reproductions of the journal (petitcolas.net, arcsi.fr); [7] by
-two passes against NIST. Objections and refutations: Section 11.)*
+## References  *(identifiers for [1]-[5] checked 2026-12-15 against arXiv, ACM DL and OWASP; [6] against two reproductions
+of the journal (petitcolas.net, arcsi.fr); [7] against NIST.)*
 
 [1] K. Greshake, S. Abdelnabi, S. Mishra, C. Endres, T. Holz, M. Fritz. "Not what you've signed up for:
 Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection." AISec 2023. arXiv:2302.12173; doi:10.1145/3605764.3623985.
